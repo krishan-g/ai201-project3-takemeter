@@ -201,17 +201,19 @@ This comment is a factual correction in response to a news post — the commente
 
 ## Sample Classifications
 
-Five examples from the test set run through the fine-tuned model:
+Five examples from the test set run through the fine-tuned model, with true label, predicted label, and confidence score:
 
-| Text (truncated to 120 chars) | True | Predicted | Confidence |
-|---|---|---|---|
-| "All fast take off needs is one good model with unrestricted agentic use of the internet..." | `speculation` | `hot_take` | 0.42 |
-| "To be clear this is NOT Fable 5, the general release, this is Mythos 5..." | `reaction` | `hot_take` | 0.45 |
-| "I'll answer through the lens of an AI security engineer and web-app reviewer..." | `analysis` | `hot_take` | 0.40 |
-| "The singularity is so speculative that my regular bucket list is basically my pre-singularity bucket list." | `reaction` | `hot_take` | 0.41 |
-| "Basically, the US has lost its lead in AI. China has overtaken the AI race..." | `hot_take` | `hot_take` | 0.46 |
+| # | Text (truncated) | True | Predicted | Conf | Correct? |
+|---|---|---|---|---|---|
+| 1 | "FFS OP, if you are just going to copy people - no point making a worse version." | `reaction` | `reaction` | 0.50 | ✅ |
+| 2 | "government getting first dibs on the top tier models while everyone else gets the hand me downs is exactly how it was always going to play out. honestly open source is the only thing keeping regular developers afloat..." | `hot_take` | `hot_take` | 0.42 | ✅ |
+| 3 | "Something like a chained limitless task horizon. Each instance has a limit to it... One way around that may be to chain..." | `speculation` | `hot_take` | 0.43 | ❌ |
+| 4 | "All fast take off needs is one good model with unrestricted agentic use of the internet. When that model comes around we will know." | `speculation` | `hot_take` | 0.42 | ❌ |
+| 5 | "surely that means it's quantized to shit? unless cerebras sorted out their big model issue, cause last i knew they could only do up to like GLM 4.7" | `hot_take` | `reaction` | 0.55 | ❌ |
 
-The last example is a **correct prediction**: "Basically, the US has lost its lead in AI. China has overtaken the AI race, with most of the world already adopting China LLM models instead of the US." This is a confident present-tense claim about the current state of AI with no supporting evidence — exactly the prototype of a `hot_take`. The model's correct prediction here makes sense: bold comparative assertion, no citations, present tense. These surface features reliably signal `hot_take` and the model learned them well. The failures occur at the class boundaries where surface features are similar but rhetorical function differs.
+**Correct prediction — Example 2 (`hot_take`, confidence 0.42):** "government getting first dibs on the top tier models... open source is the only thing keeping regular developers afloat." This is a confident present-tense opinion about AI access with no evidence cited — the prototypical `hot_take`. The model correctly identifies it: bold assertion, no data, present tense. These surface features are what the model learned to associate with this label.
+
+**Incorrect prediction — Example 4 (`speculation` predicted as `hot_take`, confidence 0.42):** "All fast takeoff needs is one good model with unrestricted agentic use of the internet. When that model comes around we will know." The true label is `speculation` — it is a prediction about a future condition. The model predicted `hot_take` because the assertive phrasing ("all fast takeoff needs is...") reads as a confident present-tense claim. The temporal signal ("when that model comes around") is subtle and the model weighted sentence structure over future tense, collapsing this into the hot_take category.
 
 ---
 
